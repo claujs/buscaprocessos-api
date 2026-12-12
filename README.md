@@ -14,6 +14,17 @@ Integre consultas de processos por **CPF, CNPJ ou número CNJ**, triagem de **pr
 - **Operações com precatórios:** descoberta e priorização de créditos para análise, conciliação de carteiras e conferência das evidências nas fontes oficiais.
 - **CRMs e ERPs:** atualizações de casos e tarefas acionadas por eventos recebidos via webhook.
 
+## SDKs oficiais · versão 1.0.0
+
+- [Python 3.9+](packages/sdk-python) · [Guia de instalação com pip](https://docs.buscaprocessos.app.br/docs/sdk-python)
+- [Node.js 18+ e TypeScript](packages/sdk-js) · [Guia de instalação com npm](https://docs.buscaprocessos.app.br/docs/sdk-nodejs)
+
+Os dois clientes oferecem [dez métodos](https://docs.buscaprocessos.app.br/docs/sdk), incluindo saldo, processos, intimações e monitoramento. Eles acompanham o HTTP 202 automaticamente. Configure `BUSCAPROCESSOS_API_KEY` no servidor e comece pela consulta de saldo, que não consome créditos.
+
+[Baixar os pacotes](https://buscaprocessos.app.br/sdk) · [Criar conta](https://buscaprocessos.app.br/api-integracoes/cadastrar?utm_source=github&utm_medium=referral&utm_campaign=sdk)
+
+Para compilar e testar localmente, instale Node.js com npm, Python e uv. Na raiz do repositório, execute `sh scripts/build-sdks.sh` e depois `sh scripts/test-sdks.sh`. Os testes usam um servidor local simulado.
+
 ## 🚀 Comece pela primeira chamada
 
 1. [Escolha a forma de acesso à API](https://buscaprocessos.app.br/api-integracoes?utm_source=github&utm_medium=repository&utm_campaign=api_juridica#planos-api) e crie sua conta.
