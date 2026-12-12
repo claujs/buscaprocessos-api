@@ -6,6 +6,52 @@ Integre consultas de processos por **CPF, CNPJ ou número CNJ**, triagem de **pr
 
 **[🚀 Conheça a API e os planos](https://buscaprocessos.app.br/api-integracoes?utm_source=github&utm_medium=repository&utm_campaign=api_juridica#planos-api)** · [🧾 Explore a API de precatórios](https://buscaprocessos.app.br/api-precatorios?utm_source=github&utm_medium=repository&utm_campaign=api_juridica) · [🔑 Criar uma conta](https://buscaprocessos.app.br/contratar?plano=free&produto=api&utm_source=github&utm_medium=repository&utm_campaign=api_juridica) · [📚 Documentação técnica (via painel)](https://central-api.buscaprocessos.app.br/docs/getting-started)
 
+## Consulta de capa processual por número CNJ
+
+Informe o número CNJ com ou sem pontuação na variável de ambiente `NUMERO_CNJ`. Configure `BUSCAPROCESSOS_API_KEY` no servidor. O SDK valida os dígitos localmente quando você chama o validador. A consulta da capa pode consumir créditos e exige autorização para acessar dados restritos.
+
+### Python
+
+```bash
+python -m pip install https://buscaprocessos.app.br/downloads/sdk/buscaprocessos-1.0.0-py3-none-any.whl
+```
+
+```python
+import os
+from buscaprocessos import BuscaProcessosClient, is_valid_cnj
+
+cnj = os.environ["NUMERO_CNJ"]
+if not is_valid_cnj(cnj):
+    raise ValueError("Confira o número CNJ")
+
+client = BuscaProcessosClient(api_key=os.environ["BUSCAPROCESSOS_API_KEY"])
+capa = client.consultar_processo_por_cnj(cnj)["data"]
+print(capa.get("tribunal"), capa.get("classe"))
+```
+
+### Node.js e TypeScript
+
+```bash
+npm install https://buscaprocessos.app.br/downloads/sdk/buscaprocessos-sdk-1.0.0.tgz
+```
+
+```javascript
+import { BuscaProcessosClient, isValidCnj } from "@buscaprocessos/sdk";
+
+const cnj = process.env.NUMERO_CNJ;
+const apiKey = process.env.BUSCAPROCESSOS_API_KEY;
+if (!apiKey) throw new Error("Configure a chave da API");
+if (!cnj || !isValidCnj(cnj)) throw new Error("Confira o número CNJ");
+
+const client = new BuscaProcessosClient({ apiKey });
+const { data: capa } = await client.consultarProcessoPorCnj(cnj);
+console.log(capa.tribunal, capa.classe);
+```
+
+A resposta contém a capa em `data`. Os campos `tribunal`, `classe`, `assunto`, `orgao_julgador` e `data_distribuicao` podem vir nulos. Evite registrar a resposta inteira em logs. Se já conhece o CNJ, pode consultar a capa diretamente, sem pesquisar CPF ou CNPJ. O histórico de movimentações e os documentos são consultas separadas.
+
+[Referência da capa processual](https://docs.buscaprocessos.app.br/reference/consultarprocessoporcnj) · [Métodos dos SDKs](https://docs.buscaprocessos.app.br/docs/sdk)
+
 ## 💼 O que você pode construir
 
 - **Legaltechs e SaaS jurídicos:** consulta processual dentro do próprio sistema, sem alternar entre telas.
